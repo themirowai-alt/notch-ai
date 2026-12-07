@@ -1,0 +1,7 @@
+{
+  "uuid": "boring-notch@adrian",
+  "name": "Boring Notch",
+  "description": "Una muesca estilo macOS siempre visible en el centro superior. Se expande al pasar el raton y muestra la reproduccion actual con caratula y controles.",
+  "shell-version": ["50"],
+  "version": 1
+}

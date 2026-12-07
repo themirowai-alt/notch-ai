@@ -1,0 +1,846 @@
+/* ===========================================================
+   Boring Notch — muesca estilo macOS para GNOME Shell 50
+   =========================================================== */
+
+/* Sin sombra: la sombra dibujaba un halo que marcaba el contorno.
+   Sin ella la muesca se funde con el borde superior de la pantalla. */
+/* El fondo lo dibuja Cairo (esquinas concavas arriba). Aqui solo se deja
+   transparente y se pone la sombra. */
+.boring-notch {
+    background-color: transparent;
+    padding: 0;
+}
+
+.boring-notch.notch-open {
+    background-color: transparent;
+}
+
+/* El contenido va dentro del cuerpo, sin invadir los filetes laterales */
+.notch-contenido {
+    padding: 0 20px;
+}
+
+/* ---------------------------------------------- estado cerrado --- */
+
+.notch-collapsed {
+    padding: 4px 20px 0 20px;
+    spacing: 18px;
+}
+
+/* Redonda: gira como un vinilo mientras suena */
+.notch-mini-art {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+/* Sin portada legible: solo un velo tenue. El 20% de blanco con borde
+   convertia el disco en una pastilla gris que se comia el logo. */
+.notch-mini-vacio {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: none;
+}
+
+.notch-mini-fallback {
+    color: #ffffff;
+}
+
+.notch-clock {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    font-feature-settings: "tnum";
+}
+
+.notch-bars {
+    spacing: 4px;
+}
+
+.notch-bar {
+    background-color: #4da3ff;
+    border-radius: 2px;
+    width: 4px;
+    height: 20px;
+}
+
+/* -------------------------------------------- estado expandido --- */
+
+.notch-expanded {
+    padding: 26px 22px 18px 22px;
+    spacing: 10px;
+}
+
+/* --- fila superior --- */
+
+.notch-top {
+    spacing: 7px;
+}
+
+.notch-top-btn {
+    color: rgba(255, 255, 255, 0.78);
+    border-radius: 999px;
+    padding: 4px;
+    transition-duration: 180ms;
+}
+
+.notch-top-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.notch-cpu {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 3px;
+    font-feature-settings: "tnum";
+}
+
+/* --- fila principal --- */
+
+.notch-main {
+    spacing: 18px;
+}
+
+/* Divisor entre widgets. Muy tenue: marca la separacion sin dibujar una
+   reja. Sapphire usa 1 px de ancho (dividerWidth). */
+.notch-divisor {
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.12);
+    margin: 6px 0;
+}
+
+.notch-art-stack {
+    width: 86px;
+    height: 86px;
+}
+
+/* El tamano va aqui; el background-image lo pone la extension */
+.notch-art {
+    width: 86px;
+    height: 86px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.notch-badge {
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 2px;
+    margin: 3px;
+}
+
+/* --- informacion --- */
+
+.notch-info {
+    spacing: 2px;
+    min-width: 200px;
+}
+
+.notch-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    max-width: 220px;
+}
+
+.notch-artist {
+    color: #4da3ff;
+    font-size: 12px;
+    font-weight: 500;
+    padding-bottom: 7px;
+    max-width: 220px;
+}
+
+/* --- progreso --- */
+
+.notch-times {
+    padding: 0 0 6px 0;
+}
+
+.notch-time {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 10px;
+    font-feature-settings: "tnum";
+}
+
+/* --- controles --- */
+
+.notch-controls {
+    spacing: 12px;
+}
+
+.notch-ctl {
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 5px;
+    transition-duration: 180ms;
+}
+
+.notch-ctl:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.notch-ctl-main {
+    background-color: rgba(255, 255, 255, 0.13);
+    padding: 7px;
+}
+
+.notch-ctl-main:hover {
+    background-color: rgba(255, 255, 255, 0.26);
+}
+
+/* ------------------------------------------------- calendario --- */
+
+.notch-cal {
+    spacing: 10px;
+    min-width: 200px;
+}
+
+.notch-cal-head {
+    spacing: 10px;
+}
+
+.notch-month {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.notch-year {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.notch-week {
+    spacing: 2px;
+}
+
+.notch-day {
+    padding: 2px 3px;
+    spacing: 3px;
+    border-radius: 7px;
+}
+
+.notch-day-today {
+    background-color: #0a84ff;
+}
+
+.notch-dow {
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.notch-day-today .notch-dow {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.notch-dnum {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    font-weight: 600;
+    font-feature-settings: "tnum";
+}
+
+.notch-day-today .notch-dnum {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* --- eventos --- */
+
+
+/* Respaldo cuando la portada no es legible */
+.notch-art-fallback {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* --- volumen --- */
+
+.notch-vol-row {
+    spacing: 9px;
+    padding: 4px 0 8px 0;
+}
+
+.notch-vol-icon {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.notch-vol-btn {
+    padding: 3px 0;
+}
+
+.notch-vol-track {
+    height: 7px;
+    min-width: 150px;
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+}
+
+.notch-vol-track:hover {
+    background-color: rgba(255, 255, 255, 0.30);
+}
+
+.notch-vol-fill {
+    height: 7px;
+    background-color: #4da3ff;
+    border-radius: 999px;
+}
+
+.notch-vol-label {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 10px;
+    font-weight: 600;
+    font-feature-settings: "tnum";
+    min-width: 30px;
+}
+
+/* --- meteorologia --- */
+
+.notch-weather-icon {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* --- selector de reproductores --- */
+
+.notch-players {
+    spacing: 5px;
+    padding: 0 6px;
+}
+
+.notch-player-btn {
+    border-radius: 999px;
+    padding: 3px;
+    border: 2px solid transparent;
+    transition-duration: 180ms;
+}
+
+.notch-player-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* El que controla la muesca ahora mismo */
+.notch-player-activo {
+    border-color: #4da3ff;
+    background-color: rgba(77, 163, 255, 0.18);
+}
+
+/* Sonando pero no seleccionado: se marca en verde tenue */
+.notch-player-sonando {
+    background-color: rgba(90, 210, 130, 0.16);
+}
+
+.notch-player-activo.notch-player-sonando {
+    border-color: #4da3ff;
+    background-color: rgba(77, 163, 255, 0.22);
+}
+
+/* El calendario entero es pulsable */
+.notch-cal-btn {
+    border-radius: 14px;
+    padding: 6px 8px;
+    transition-duration: 180ms;
+}
+
+.notch-cal-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* --- rejilla del mes completo --- */
+
+.notch-mes {
+    spacing: 3px;
+    padding-top: 8px;
+}
+
+.notch-mes-fila {
+    spacing: 2px;
+}
+
+.notch-mes-dow {
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 9px;
+    font-weight: 600;
+    width: 26px;
+}
+
+.notch-mes-dia {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 11px;
+    font-feature-settings: "tnum";
+    width: 26px;
+    padding: 3px 0;
+    border-radius: 8px;
+}
+
+.notch-mes-vacio {
+    color: transparent;
+}
+
+.notch-mes-hoy {
+    background-color: #0a84ff;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* ============ Panel de IA dentro del Shell ============ */
+
+/* El desenfoque lo pone Shell.BlurEffect desde el codigo; aqui solo el
+   tinte, el borde de luz y la forma. */
+/* El material lo pinta Cairo (_pintarVidrio): tinte, canto especular,
+   brillo interior y barrido de luz. Aqui solo la forma. */
+.ia-cristal {
+    background-color: transparent;
+    border: none;
+    border-radius: 34px;
+    /* Sin box-shadow: St la pinta fuera de la caja del actor, y como el
+       desenfoque solo cubre la caja, el halo quedaba como un marco
+       rectangular visible justo en el filo. */
+    padding: 0;
+}
+
+.ia-scroll {
+    padding: 14px 18px 4px 18px;
+}
+
+.ia-conversacion {
+    spacing: 14px;
+}
+
+.ia-msg-fila {
+    spacing: 6px;
+}
+
+/* Boton de copiar: invisible hasta pasar el raton por el mensaje */
+.ia-copiar {
+    color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 5px;
+    transition-duration: 150ms;
+}
+
+.ia-copiar:hover {
+    background-color: rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+}
+
+.ia-msg-usuario {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.92);
+    border-radius: 13px;
+    padding: 6px 12px;
+    font-size: 12px;
+    max-width: 320px;
+}
+
+.ia-msg-ia {
+    color: #ffffff;
+    font-size: 14px;
+    padding: 2px 2px;
+}
+
+.ia-msg-ia StLabel:selected,
+.ia-msg-usuario StLabel:selected {
+    background-color: rgba(10, 132, 255, 0.5);
+}
+
+.ia-msg-espera {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 13px;
+    padding: 2px 2px;
+}
+
+.ia-msg-error {
+    color: #ffb0b0;
+    font-size: 13px;
+    padding: 2px 2px;
+}
+
+/* Fila de entrada */
+.ia-fila {
+    spacing: 9px;
+    padding: 12px 14px;
+}
+
+.ia-entrada {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 999px;
+    color: #ffffff;
+    caret-color: #ffffff;
+    font-size: 15px;
+    padding: 11px 16px;
+}
+
+.ia-entrada:focus {
+    background-color: rgba(255, 255, 255, 0.13);
+    border: none;
+    box-shadow: none;
+}
+
+.ia-btn {
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.65);
+    border-radius: 999px;
+    padding: 8px;
+    transition-duration: 180ms;
+}
+
+/* El de enviar es el unico con color: azul Siri, icono blanco */
+.ia-enviar {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.ia-enviar:hover {
+    background-color: #2f95ff;
+    color: #ffffff;
+}
+
+.ia-btn:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.ia-modelo {
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 10px;
+    transition-duration: 180ms;
+}
+
+.ia-modelo:hover {
+    background-color: rgba(255, 255, 255, 0.20);
+    color: #ffffff;
+}
+
+/* --- tarjeta de la seleccion --- */
+
+.ia-contexto {
+    background-color: rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 10px 12px;
+    spacing: 7px;
+}
+
+.ia-contexto-cab {
+    spacing: 7px;
+}
+
+.ia-contexto-icono {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.ia-contexto-titulo {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ia-contexto-quitar {
+    color: rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    padding: 3px;
+    transition-duration: 150ms;
+}
+
+.ia-contexto-quitar:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.ia-contexto-texto {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+}
+
+.ia-acciones {
+    spacing: 6px;
+    padding-top: 3px;
+}
+
+.ia-accion {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 11px;
+    transition-duration: 150ms;
+}
+
+.ia-accion:hover {
+    background-color: #0a84ff;
+}
+
+/* Miniatura de la captura dentro de la tarjeta */
+.ia-captura-vista {
+    height: 150px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* --- notificacion como actividad compacta --- */
+
+.notch-notif {
+    padding: 0 22px;
+    spacing: 13px;
+}
+
+.notch-notif-icono {
+    color: #ffffff;
+}
+
+.notch-notif-texto {
+    spacing: 1px;
+}
+
+.notch-notif-titulo {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    max-width: 330px;
+}
+
+.notch-notif-cuerpo {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    max-width: 330px;
+}
+
+/* --- widget del tiempo (estilo Sapphire) --- */
+
+.notch-tiempo {
+    spacing: 12px;
+    padding: 0 4px;
+}
+
+.notch-tiempo-icono {
+    color: #ffd60a;
+}
+
+.notch-tiempo-centro {
+    spacing: 0px;
+}
+
+.notch-tiempo-grados {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.notch-tiempo-ciudad {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.notch-tiempo-cond {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 10px;
+}
+
+.notch-tiempo-lateral {
+    spacing: 6px;
+}
+
+.notch-tiempo-dato {
+    spacing: 5px;
+}
+
+.notch-tiempo-dato-icono {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.notch-tiempo-dato-texto {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 10px;
+    font-feature-settings: "tnum";
+}
+
+/* Linea de letra dentro del widget de musica, como Sapphire */
+.notch-letra {
+    color: #ffb86b;
+    font-size: 11px;
+    font-weight: 600;
+    max-width: 220px;
+    padding: 2px 0 4px 0;
+}
+
+/* Reloj de la fila superior en la vista abierta */
+.notch-top-clock {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    font-feature-settings: "tnum";
+    padding: 0 6px;
+}
+
+/* --- detalle del tiempo dentro del notch --- */
+
+.notch-tdet {
+    padding: 24px 30px 18px 30px;
+    spacing: 12px;
+}
+
+.notch-tdet-cab {
+    spacing: 8px;
+}
+
+.notch-tdet-ciudad {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.notch-tdet-grande {
+    spacing: 16px;
+}
+
+.notch-tdet-centro {
+    spacing: 2px;
+}
+
+.notch-tdet-grados {
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.notch-tdet-extra {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 10px;
+    padding-top: 3px;
+}
+
+.notch-tdet-horas {
+    spacing: 19px;
+    padding-top: 8px;
+}
+
+.notch-tdet-hora {
+    spacing: 4px;
+}
+
+.notch-tdet-hora-txt {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 9px;
+    font-feature-settings: "tnum";
+}
+
+.notch-tdet-hora-temp {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    font-feature-settings: "tnum";
+}
+
+/* --- espejo de camara --- */
+
+.notch-cam {
+    padding: 24px 22px 16px 22px;
+    spacing: 10px;
+}
+
+.notch-cam-vista {
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* --- vista de letras a pantalla del notch --- */
+
+.notch-ly {
+    padding: 8px 26px 14px 26px;
+    min-width: 380px;
+}
+
+/* Cada linea de la pila; la actual se enciende con transicion suave */
+.notch-ly-linea {
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 14px;
+    font-weight: 600;
+    transition-duration: 250ms;
+}
+
+.notch-ly-linea-actual {
+    color: #ffb86b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Fundidos del visor sobre el negro del notch */
+.notch-ly-velo-arriba {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(0, 0, 0, 1.0);
+    background-gradient-end: rgba(0, 0, 0, 0.0);
+}
+
+.notch-ly-velo-abajo {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(0, 0, 0, 0.0);
+    background-gradient-end: rgba(0, 0, 0, 1.0);
+}
+
+/* Cabecera Siri: X a la izquierda, modelo y ampliar a la derecha */
+.ia-cab {
+    padding: 12px 14px 0 14px;
+    spacing: 6px;
+}
+
+/* Iconos dentro del campo, como Ask Siri */
+.ia-icono-mas {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.ia-icono-enviar {
+    color: #0a84ff;
+}
+
+/* Navegacion de meses en la rejilla */
+.notch-mes-nav {
+    spacing: 6px;
+    padding-bottom: 4px;
+}
+
+.notch-mes-titulo {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Microfono grabando: rojo Siri */
+.ia-grabando {
+    color: #ff453a;
+}
+
+/* Fila de conversacion del historial, pulsable */
+.ia-sesion {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    border-radius: 10px;
+    padding: 7px 10px;
+    transition-duration: 150ms;
+}
+
+.ia-sesion:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+/* Botones mini de la pastilla compacta */
+.ia-btn-mini {
+    padding: 6px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.ia-btn-mini:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+}
